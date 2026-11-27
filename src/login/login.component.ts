@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 export class LoginComponent {
   authService = inject(AuthService);
   router = inject(Router);
+  activatedRoute = inject(ActivatedRoute);
   form = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required]),
@@ -22,7 +23,9 @@ export class LoginComponent {
         .login(this.form.value.email!, this.form.value.password!)
         .subscribe({
           next: () => {
-            this.router.navigateByUrl('/home');
+            const returnUrl =
+              this.activatedRoute.snapshot.queryParams['returnUrl'];
+            this.router.navigateByUrl(returnUrl || '/home');
           },
           error: (error) => {
             console.log(error.message);

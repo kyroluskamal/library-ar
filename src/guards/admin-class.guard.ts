@@ -19,15 +19,8 @@ export class AdminClassGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot,
   ): MaybeAsync<GuardResult> {
-    console.log(
-      '%c[%cAdminGuard%c] running for:' + state.url,
-      'color:#ff4d4d',
-      'color:#bf8bff; font-weight:700',
-    );
     if (!this.authService.isAdmin()) {
       return this.router.createUrlTree(['/access-denied']);
-      // this.router.navigateByUrl('/access-denied');
-      // return false;
     }
     return true;
   }

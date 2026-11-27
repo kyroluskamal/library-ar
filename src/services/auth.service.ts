@@ -64,7 +64,7 @@ export class AuthService {
     localStorage.removeItem(this.storageKey);
   }
   async isLoggedInAsync(): Promise<boolean> {
-    await new Promise<void>((r) => setTimeout(r, 5000));
+    await new Promise<void>((r) => setTimeout(r, 1000));
     return !!this.getCurrentUser();
   }
   isLoggedIn(): boolean {
