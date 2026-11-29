@@ -4,6 +4,7 @@ import {
   CanActivate,
   GuardResult,
   MaybeAsync,
+  RedirectCommand,
   Router,
   RouterStateSnapshot,
 } from '@angular/router';
@@ -20,7 +21,11 @@ export class AdminClassGuard implements CanActivate {
     state: RouterStateSnapshot,
   ): MaybeAsync<GuardResult> {
     if (!this.authService.isAdmin()) {
-      return this.router.createUrlTree(['/access-denied']);
+      const accessDenied = this.router.parseUrl('/access-denied');
+      return new RedirectCommand(accessDenied, {
+        browserUrl: state.url,
+        state: { from: state.url },
+      });
     }
     return true;
   }

@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './access-denied.component.scss'
 })
 export class AccessDeniedComponent {
-
+  from = history.state?.from;
 }

@@ -25,7 +25,9 @@ export class LoginComponent {
           next: () => {
             const returnUrl =
               this.activatedRoute.snapshot.queryParams['returnUrl'];
-            this.router.navigateByUrl(returnUrl || '/home');
+            this.router.navigateByUrl(returnUrl || '/home', {
+              replaceUrl: true,
+            });
           },
           error: (error) => {
             console.log(error.message);
