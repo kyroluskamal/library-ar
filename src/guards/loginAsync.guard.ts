@@ -8,6 +8,7 @@ import {
   RouterStateSnapshot,
 } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -19,13 +20,15 @@ export class LoginAsyncGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot,
   ): MaybeAsync<GuardResult> {
-    return this.authService.isLoggedInAsync().then((loggedIn) => {
-      if (!loggedIn) {
-        return this.router.createUrlTree(['/login'], {
-          queryParams: { returnUrl: state.url },
-        });
-      }
-      return true;
-    });
+    return this.authService.isLoggedIn$().pipe(
+      map((loggedIn) => {
+        if (!loggedIn) {
+          return this.router.createUrlTree(['/login'], {
+            queryParams: { returnUrl: state.url },
+          });
+        }
+        return true;
+      }),
+    );
   }
 }

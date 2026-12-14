@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, throwError, of } from 'rxjs';
+import { Observable, throwError, of, delay } from 'rxjs';
 
 export interface IUser {
   id: number;
@@ -72,5 +72,8 @@ export class AuthService {
   }
   isAdmin(): boolean {
     return this.getCurrentUser()?.role === 'admin';
+  }
+  isLoggedIn$(): Observable<boolean> {
+    return of(this.isLoggedIn()).pipe(delay(1000));
   }
 }
