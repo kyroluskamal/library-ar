@@ -1,3 +1,7 @@
+import { DashboardMenuComponent } from '../dashboard-menu/dashboard-menu.component';
+import { ManageProductsComponent } from '../manage-products/manage-products.component';
+import { ManageUsersComponent } from '../manage-users/manage-users.component';
+import { DashboardLayoutComponent } from '../dashboard-layout/dashboard-layout.component';
 import { NgModule } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -27,6 +31,10 @@ import { RouterLink } from '@angular/router';
     AdminDashComponent,
     AccessDeniedComponent,
     LoginComponent,
+    DashboardMenuComponent,
+    ManageProductsComponent,
+    ManageUsersComponent,
+    DashboardLayoutComponent,
   ],
   imports: [
     AppRoutingModule,

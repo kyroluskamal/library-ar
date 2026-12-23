@@ -1,0 +1,32 @@
+aside {
+  width: 230px;
+  min-height: 330px;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+  padding: 9px 11px;
+  font-size: 17px;
+  border: 1px solid #b9c2ca;
+  border-radius: 6px;
+}
+a {
+  display: block;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  font-size: 19px;
+  color: #45505a;
+  text-decoration: none;
+  border-radius: 6px;
+}
+a.active {
+  font-weight: bold;
+  color: #1f4fa0;
+  background: #dce9ff;
+}

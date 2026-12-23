@@ -1,3 +1,6 @@
+import { ManageProductsComponent } from '../manage-products/manage-products.component';
+import { ManageUsersComponent } from '../manage-users/manage-users.component';
+import { DashboardLayoutComponent } from '../dashboard-layout/dashboard-layout.component';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from '../home/home.component';
@@ -32,9 +35,20 @@ const routes: Routes = [
   },
   {
     path: 'admindash',
-    component: AdminDashComponent,
-    canActivate: [LoginAsyncGuard, AdminClassGuard],
+    component: DashboardLayoutComponent,
+    canActivate: [LoginAsyncGuard],
     title: 'Admin Dashboard',
+    children: [
+      {
+        path: '',
+        canActivate: [AdminClassGuard],
+        children: [
+          { path: '', component: AdminDashComponent },
+          { path: 'products', component: ManageProductsComponent },
+          { path: 'users', component: ManageUsersComponent },
+        ],
+      },
+    ],
   },
   {
     path: '**',
