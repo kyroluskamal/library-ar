@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import {
   ActivatedRouteSnapshot,
-  CanActivate,
+  CanActivateChild,
   GuardResult,
   MaybeAsync,
   RedirectCommand,
@@ -13,11 +13,11 @@ import { AuthService } from '../services/auth.service';
 @Injectable({
   providedIn: 'root',
 })
-export class AdminClassGuard implements CanActivate {
+export class AdminClassGuard implements CanActivateChild {
   authService = inject(AuthService);
   router = inject(Router);
-  canActivate(
-    route: ActivatedRouteSnapshot,
+  canActivateChild(
+    childRoute: ActivatedRouteSnapshot,
     state: RouterStateSnapshot,
   ): MaybeAsync<GuardResult> {
     if (!this.authService.isAdmin()) {

@@ -37,17 +37,12 @@ const routes: Routes = [
     path: 'admindash',
     component: DashboardLayoutComponent,
     canActivate: [LoginAsyncGuard],
+    canActivateChild: [AdminClassGuard],
     title: 'Admin Dashboard',
     children: [
-      {
-        path: '',
-        canActivate: [AdminClassGuard],
-        children: [
-          { path: '', component: AdminDashComponent },
-          { path: 'products', component: ManageProductsComponent },
-          { path: 'users', component: ManageUsersComponent },
-        ],
-      },
+      { path: '', component: AdminDashComponent },
+      { path: 'products', component: ManageProductsComponent },
+      { path: 'users', component: ManageUsersComponent },
     ],
   },
   {
